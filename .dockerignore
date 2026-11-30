@@ -1,0 +1,17 @@
+**/.build
+**/.swiftpm
+**/.DS_Store
+Android
+.tooling
+build
+build-device
+build-mac
+Releases
+Backups
+Screenshots
+App
+Mac
+Widgets
+LiveActivity
+*.xcodeproj
+*.xcassets
