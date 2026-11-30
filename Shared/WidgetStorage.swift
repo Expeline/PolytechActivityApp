@@ -29,6 +29,8 @@ struct WidgetSnapshot: Codable {
     }
 }
 
+// Apps only: the server builds this package on Linux, where app groups and Keychain do not exist.
+#if canImport(Darwin)
 enum WidgetStorage {
     #if os(iOS)
     private static var query: [String: Any] {
@@ -76,3 +78,4 @@ enum WidgetStorage {
         return try? JSONDecoder().decode(WidgetSnapshot.self, from: data)
     }
 }
+#endif

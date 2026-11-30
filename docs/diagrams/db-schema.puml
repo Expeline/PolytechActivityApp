@@ -1,0 +1,97 @@
+@startuml db-schema
+hide circle
+skinparam linetype ortho
+title Схема базы данных PolyServer
+
+entity devices {
+  * id : uuid <<PK>>
+  --
+  * token_hash : text <<UNIQUE>>
+  * display_name : text
+  * created_at : timestamptz
+  * last_seen_at : timestamptz
+}
+entity groups {
+  * ruz_id : int <<PK>>
+  --
+  * name : text
+  * faculty_id : int
+  * faculty_name : text
+  faculty_abbr : text
+  last_checked_at : timestamptz
+}
+entity subscriptions {
+  * id : uuid <<PK>>
+  --
+  * device_id : uuid <<FK>>
+  * group_id : int <<FK>>
+  * created_at : timestamptz
+  UNIQUE (device_id, group_id)
+}
+entity assignments {
+  * id : uuid <<PK>>
+  --
+  * group_id : int <<FK>>
+  * author_id : uuid <<FK>>
+  * subject : text
+  lesson_kind : text
+  * title : text
+  * details : text
+  * due_at : timestamptz
+  due_lesson_start : timestamptz
+  * hidden : bool
+  * created_at : timestamptz
+  * updated_at : timestamptz
+  deleted_at : timestamptz
+  INDEX (group_id, updated_at)
+}
+entity assignment_completions {
+  * id : uuid <<PK>>
+  --
+  * assignment_id : uuid <<FK>>
+  * device_id : uuid <<FK>>
+  * completed_at : timestamptz
+  UNIQUE (assignment_id, device_id)
+}
+entity assignment_reports {
+  * id : uuid <<PK>>
+  --
+  * assignment_id : uuid <<FK>>
+  * device_id : uuid <<FK>>
+  * created_at : timestamptz
+  UNIQUE (assignment_id, device_id)
+}
+entity schedule_snapshots {
+  * id : uuid <<PK>>
+  --
+  * group_id : int <<FK>>
+  * week_start : text
+  * lessons : jsonb
+  * fetched_at : timestamptz
+  UNIQUE (group_id, week_start)
+}
+entity schedule_changes {
+  * id : uuid <<PK>>
+  --
+  * group_id : int <<FK>>
+  * fingerprint : text
+  * kind : text
+  * subject : text
+  * relevant_start : timestamptz
+  * detected_at : timestamptz
+  * payload : jsonb
+  UNIQUE (group_id, fingerprint)
+  INDEX (group_id, detected_at)
+}
+
+devices ||--o{ subscriptions
+groups ||--o{ subscriptions
+groups ||--o{ assignments
+devices ||--o{ assignments : author
+assignments ||--o{ assignment_completions
+devices ||--o{ assignment_completions
+assignments ||--o{ assignment_reports
+devices ||--o{ assignment_reports
+groups ||--o{ schedule_snapshots
+groups ||--o{ schedule_changes
+@enduml

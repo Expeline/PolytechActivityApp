@@ -1,0 +1,29 @@
+@startuml scaling
+!include <C4/C4_Container>
+title Масштабирование при росте нагрузки в 10 раз
+
+Person(student, "100 000 пользователей в сутки")
+System_Boundary(s, "Политех") {
+  Container(lb, "Балансировщик", "nginx / HAProxy", "TLS, sticky-сессии для WebSocket")
+  Container(api1, "PolyServer #1", "Vapor", "Без состояния")
+  Container(api2, "PolyServer #2", "Vapor", "Без состояния")
+  Container(api3, "PolyServer #N", "Vapor", "Добавляются по нагрузке")
+  Container(watch, "ScheduleWatcher", "Отдельный процесс", "Один экземпляр, группы делятся по шардам")
+  ContainerDb(redis, "Redis", "Pub/Sub + кэш", "Рассылка событий между экземплярами, кэш списков заданий")
+  ContainerDb(pg, "PostgreSQL primary", "PostgreSQL 17", "Все записи")
+  ContainerDb(pgr, "PostgreSQL replica", "Потоковая репликация", "Чтение списков и истории")
+}
+System_Ext(ruz, "РУЗ СПбПУ")
+
+Rel(student, lb, "HTTPS, WebSocket")
+Rel(lb, api1, "")
+Rel(lb, api2, "")
+Rel(lb, api3, "")
+Rel(api1, pg, "Запись")
+Rel(api2, pgr, "Чтение")
+Rel(api3, redis, "События, кэш")
+Rel(watch, ruz, "HTTPS")
+Rel(watch, pg, "Снимки, изменения")
+Rel(watch, redis, "Публикует изменения")
+Rel(pg, pgr, "Репликация")
+@enduml
