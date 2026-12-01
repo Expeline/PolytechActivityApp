@@ -1,0 +1,15 @@
+@startuml c4-context
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title Политех — контекст системы (C4, уровень 1)
+
+Person(student, "Студент", "Смотрит расписание, публикует и отмечает задания группы")
+System(polytech, "Политех", "Расписание с уведомлениями об изменениях и общие задания группы")
+System_Ext(ruz, "РУЗ СПбПУ", "ruz.spbstu.ru — официальное электронное расписание")
+System_Ext(os, "iOS / macOS / Android", "Локальные уведомления, виджеты, Live Activity")
+
+Rel(student, polytech, "Пользуется", "мобильное и Mac-приложение")
+Rel(polytech, ruz, "Загружает расписание групп", "HTTPS, JSON")
+Rel(polytech, os, "Показывает уведомления и виджеты")
+Rel(os, student, "Уведомляет о переносах и сроках")
+@enduml

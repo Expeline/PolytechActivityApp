@@ -1,0 +1,29 @@
+@startuml c4-container
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Политех — контейнеры (C4, уровень 2)
+
+Person(student, "Студент")
+System_Boundary(polytech, "Политех") {
+  Container(ios, "Приложение iPhone / iPad", "Swift, SwiftUI", "Расписание, задания, изменения; офлайн-кэш на 12 недель; виджеты и Live Activity")
+  Container(mac, "Приложение Mac", "Swift, SwiftUI", "Те же функции + строка меню")
+  Container(android, "Приложение Android", "Kotlin, Jetpack Compose", "Те же функции на Android")
+  Container(api, "PolyServer", "Swift 6, Vapor 4", "REST API /v1 и WebSocket; авторизация по ключу устройства; лимиты и модерация")
+  Container(watcher, "ScheduleWatcher", "Фоновая задача PolyServer", "Каждые 15 минут перезагружает расписание групп и ищет изменения")
+  ContainerDb(db, "База данных", "PostgreSQL 17", "Устройства, подписки, задания, снимки расписания, история изменений")
+}
+System_Ext(ruz, "РУЗ СПбПУ", "ruz.spbstu.ru")
+
+Rel(student, ios, "Пользуется")
+Rel(student, mac, "Пользуется")
+Rel(student, android, "Пользуется")
+Rel(ios, ruz, "Расписание напрямую", "HTTPS")
+Rel(android, ruz, "Расписание напрямую", "HTTPS")
+Rel(ios, api, "Задания и изменения", "HTTPS/JSON, WebSocket")
+Rel(mac, api, "Задания и изменения", "HTTPS/JSON, WebSocket")
+Rel(android, api, "Задания и изменения", "HTTPS/JSON, WebSocket")
+Rel(api, db, "Читает и пишет", "SQL")
+Rel(watcher, ruz, "Расписание подписанных групп", "HTTPS")
+Rel(watcher, db, "Снимки и изменения", "SQL")
+Rel(watcher, api, "Сообщает об изменениях", "LiveHub")
+@enduml
