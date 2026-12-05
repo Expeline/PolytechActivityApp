@@ -7,6 +7,45 @@
   <img src="Screenshots/live-activity.png" width="240" alt="Live Activity на экране блокировки">
 </p>
 
+## Скриншоты
+
+**Расписание**
+
+<p align="center">
+  <img src="Screenshots/redesign-current-real.png" width="220" alt="Текущая пара с таймером до конца">
+  <img src="Screenshots/schedule-light.png" width="220" alt="Расписание, светлая тема">
+  <img src="Screenshots/schedule-dark.png" width="220" alt="Расписание, тёмная тема">
+</p>
+<p align="center">
+  <img src="Screenshots/redesign-ipad.png" width="440" alt="Расписание на iPad">
+</p>
+
+**Виджеты**
+
+<p align="center">
+  <img src="Screenshots/widget-small-preview.png" width="160" alt="Малый виджет">
+  <img src="Screenshots/widget-medium-preview.png" width="340" alt="Средний виджет">
+</p>
+<p align="center">
+  <img src="Screenshots/widget-synced-finished-day.png" width="220" alt="Виджет на домашнем экране после окончания пар">
+  <img src="Screenshots/widget-synced-purple-finished.png" width="220" alt="Виджет с другим цветом оформления">
+</p>
+
+**Live Activity и Dynamic Island**
+
+<p align="center">
+  <img src="Screenshots/dynamic-island.png" width="220" alt="Dynamic Island">
+  <img src="Screenshots/appearance-island-expanded.png" width="220" alt="Развёрнутый Dynamic Island">
+</p>
+
+**Настройки и оформление**
+
+<p align="center">
+  <img src="Screenshots/settings-dark.png" width="220" alt="Настройки">
+  <img src="Screenshots/appearance-settings-light-purple.png" width="220" alt="Оформление, светлая тема">
+  <img src="Screenshots/appearance-settings-dark-blue.png" width="220" alt="Оформление, тёмная тема">
+</p>
+
 ## Участники
 
 | Участник | GitHub | Группа | Зона ответственности |
@@ -178,9 +217,7 @@ Tests/          unit-тесты общего модуля
 docs/diagrams/  исходники диаграмм (PlantUML) и SVG
 ```
 
-**Стек:** Swift 6, SwiftUI, WidgetKit, ActivityKit, Vapor 4, Fluent, PostgreSQL 17, Docker. Android-клиент на Kotlin и Jetpack Compose лежит в отдельном репозитории [PolytechActivityAndroid](https://github.com/Expeline/PolytechActivityAndroid) и работает с тем же сервером.
-
-Работа велась в отдельных ветках через pull request в `master`; распределение по участникам — в таблице [Участники](#участники).
+**Стек:** Swift 6, SwiftUI, WidgetKit, ActivityKit, Vapor 4, Fluent, PostgreSQL 17, Docker.
 
 ## 5. Unit-тестирование
 
@@ -202,7 +239,7 @@ docs/diagrams/  исходники диаграмм (PlantUML) и SVG
 
 ## 7. Сборка и запуск
 
-Нужен только **Docker** (Docker Desktop на macOS или Windows).
+Нужен только **Docker**
 
 ```sh
 git clone https://github.com/Expeline/PolytechActivityApp.git
@@ -234,9 +271,4 @@ docker compose --profile tests run --rm tests
 
 ### Клиенты
 
-Приложения собираются в Xcode 27 из `Polytech.xcodeproj`:
-- **PolytechMac → My Mac**, ⌘R. Mac-приложение подключается к серверу на `http://localhost:8080`.
-- **Polytech → симулятор iPhone**, ⌘R. В симуляторе сервер тоже доступен по `localhost`.
-- **Polytech → свой iPhone.** Выбрать свою команду в *Signing & Capabilities* для целей `Polytech` и `PolytechLiveActivity`. В приложении открыть *Настройки → Задания и изменения → Сервер группы* и указать `http://<имя-Mac>.local:8080`.
-
-Расписание и история изменений работают и без сервера, задания группы требуют подключения к нему.
+Приложения собираются в Xcode 27
